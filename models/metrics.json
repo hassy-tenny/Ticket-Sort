@@ -1,0 +1,64 @@
+{
+  "best_model": "LogisticRegression",
+  "dataset_size": 120,
+  "classes": [
+    "Billing",
+    "Delivery",
+    "General",
+    "Technical"
+  ],
+  "comparison": [
+    {
+      "model": "LogisticRegression",
+      "cv_f1_mean": 0.6689,
+      "test_accuracy": 0.7083,
+      "test_f1_macro": 0.7128
+    },
+    {
+      "model": "MultinomialNB",
+      "cv_f1_mean": 0.6042,
+      "test_accuracy": 0.625,
+      "test_f1_macro": 0.6145
+    },
+    {
+      "model": "RandomForest",
+      "cv_f1_mean": 0.4173,
+      "test_accuracy": 0.625,
+      "test_f1_macro": 0.6375
+    }
+  ],
+  "confusion_matrix": {
+    "labels": [
+      "Billing",
+      "Delivery",
+      "General",
+      "Technical"
+    ],
+    "matrix": [
+      [
+        4,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        3,
+        2
+      ],
+      [
+        0,
+        0,
+        2,
+        4
+      ]
+    ]
+  }
+}

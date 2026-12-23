@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TicketSort – AI Support Triage</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header span { color: #94a3b8; font-size: 0.9rem; }
+    .nav-links { display: flex; gap: 10px; align-items: center; }
+    .tab-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    .api-link {
+      color: #93c5fd;
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-left: 8px;
+    }
+    main { max-width: 1050px; margin: 28px auto; padding: 0 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      margin-bottom: 20px;
+    }
+    .hidden { display: none; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      margin-bottom: 16px;
+    }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary:hover { background: var(--primary-hover); }
+    .alert {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 16px;
+    }
+    .ai-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .stat-label { color: var(--muted); font-size: 0.85rem; }
+    .stat-value { font-size: 1.75rem; font-weight: 700; margin-top: 4px; }
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; background: #f9fafb; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .prio-High { background: #fee2e2; color: #991b1b; }
+    .prio-Medium { background: #fef3c7; color: #92400e; }
+    .prio-Low { background: #dcfce7; color: #166534; }
+    .dept-tag { background: #eff6ff; color: #1e40af; }
+    .review-tag { background: #fef2f2; color: #b91c1c; margin-left: 4px; }
+    code { background: #e2e8f0; padding: 2px 5px; border-radius: 4px; font-size: 0.85em; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>🎫 TicketSort</h1>
+      <span>AI Customer Support Triage</span>
+    </div>
+    <div class="nav-links">
+      <button class="tab-btn active" id="btn-customer" onclick="switchTab('customer')">
+        Customer Support Portal
+      </button>
+      <button class="tab-btn" id="btn-inbox" onclick="switchTab('inbox')">
+        Support Agent Inbox
+      </button>
+      <a class="api-link" href="/docs" target="_blank">API Docs ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- CUSTOMER PORTAL -->
+    <section id="view-customer">
+      <div class="card">
+        <h2 style="margin-top:0;">How can we help you today?</h2>
+        <p style="color: var(--muted); margin-top: -6px;">
+          Submit your issue below. Our system automatically routes it to the right specialist.
+        </p>
+
+        <form id="ticket-form">
+          <label for="customer_name">Your Name</label>
+          <input id="customer_name" type="text" placeholder="e.g. Tunde Bakare" />
+
+          <label for="message">Describe Your Issue</label>
+          <textarea
+            id="message"
+            rows="4"
+            required
+            placeholder="e.g. My credit card was charged twice this morning and I need a refund..."
+          ></textarea>
+
+          <button class="primary" type="submit">Submit Support Ticket</button>
+        </form>
+
+        <div id="submit-feedback" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- SUPPORT AGENT INBOX -->
+    <section id="view-inbox" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Open Tickets</div>
+          <div class="stat-value" id="stat-total">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">High Priority</div>
+          <div class="stat-value" id="stat-high" style="color:#dc2626;">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Needs Human Review</div>
+          <div class="stat-value" id="stat-review" style="color:#d97706;">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filters">
+          <div>
+            <label for="filter-dept">Filter by Department</label>
+            <select id="filter-dept" onchange="loadInbox()">
+              <option value="All">All Departments</option>
+              <option value="Billing Team">Billing Team</option>
+              <option value="Tech Support">Tech Support</option>
+              <option value="Logistics & Delivery">Logistics & Delivery</option>
+              <option value="General Support">General Support</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-prio">Filter by Priority</label>
+            <select id="filter-prio" onchange="loadInbox()">
+              <option value="All">All Priorities</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Priority</th>
+                <th>Department</th>
+                <th>Customer</th>
+                <th>Message</th>
+                <th>Confidence</th>
+              </tr>
+            </thead>
+            <tbody id="inbox-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function switchTab(tab) {
+      const isCustomer = tab === "customer";
+      document.getElementById("view-customer").classList.toggle("hidden", !isCustomer);
+      document.getElementById("view-inbox").classList.toggle("hidden", isCustomer);
+      document.getElementById("btn-customer").classList.toggle("active", isCustomer);
+      document.getElementById("btn-inbox").classList.toggle("active", !isCustomer);
+      if (!isCustomer) loadInbox();
+    }
+
+    async function loadInbox() {
+      const dept = encodeURIComponent(document.getElementById("filter-dept").value);
+      const prio = encodeURIComponent(document.getElementById("filter-prio").value);
+
+      const res = await fetch(`/api/tickets?department=${dept}&priority=${prio}`);
+      const data = await res.json();
+
+      document.getElementById("stat-total").textContent = data.summary.total;
+      document.getElementById("stat-high").textContent = data.summary.high_priority;
+      document.getElementById("stat-review").textContent = data.summary.needs_review;
+
+      const tbody = document.getElementById("inbox-body");
+      if (data.tickets.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#6b7280;">No tickets match these filters.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = data.tickets.map(t => `
+        <tr>
+          <td><strong>${escapeHtml(t.ticket_id)}</strong></td>
+          <td><span class="badge prio-${escapeHtml(t.priority)}">${escapeHtml(t.priority)}</span></td>
+          <td><span class="badge dept-tag">${escapeHtml(t.department)}</span></td>
+          <td>${escapeHtml(t.customer_name)}</td>
+          <td>
+            ${escapeHtml(t.message)}
+            ${t.needs_human_review ? '<span class="badge review-tag">Needs Review</span>' : ''}
+          </td>
+          <td>${escapeHtml(t.confidence)}%</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("ticket-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const customer_name = document.getElementById("customer_name").value;
+      const message = document.getElementById("message").value;
+
+      const res = await fetch("/api/tickets", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ customer_name, message }),
+      });
+
+      const feedback = document.getElementById("submit-feedback");
+      if (!res.ok) {
+        const err = await res.json();
+        alert(err.detail || "Something went wrong.");
+        return;
+      }
+
+      const ticket = await res.json();
+      const keywords = ticket.top_keywords.length
+        ? ticket.top_keywords.map(k => `<code>${escapeHtml(k)}</code>`).join(", ")
+        : "<em>None matched strongly</em>";
+
+      feedback.classList.remove("hidden");
+      feedback.innerHTML = `
+        <div class="alert">
+          Thank you! Ticket <strong>${escapeHtml(ticket.ticket_id)}</strong> has been received and routed to
+          <strong>${escapeHtml(ticket.department)}</strong>.
+        </div>
+        <div class="ai-box">
+          <strong>🤖 Behind the scenes (AI Triage):</strong><br/>
+          Category: <strong>${escapeHtml(ticket.category)}</strong> (${escapeHtml(ticket.confidence)}% confidence) |
+          Priority: <strong>${escapeHtml(ticket.priority)}</strong> (${escapeHtml(ticket.priority_reason)})<br/>
+          Key words detected: ${keywords}
+        </div>
+      `;
+
+      document.getElementById("ticket-form").reset();
+    });
+  </script>
+</body>
+</html>

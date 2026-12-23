@@ -1,0 +1,121 @@
+text,category
+"I was charged twice on my credit card for my monthly subscription",Billing
+"Please send me a copy of my invoice for last month",Billing
+"My refund still has not arrived after seven business days",Billing
+"Why did my bank statement show an extra fee this morning",Billing
+"I cancelled my plan two weeks ago but you billed me again",Billing
+"Can I switch my payment method from Visa to bank transfer",Billing
+"The discount promo code did not apply at checkout and I paid full price",Billing
+"I see an unauthorized transaction of 49 dollars on my account",Billing
+"How do I update my billing address for tax receipts",Billing
+"My card payment failed even though I have sufficient funds",Billing
+"Please reverse the duplicate debit on my account immediately",Billing
+"I got charged for the annual tier when I selected the monthly option",Billing
+"Where can I download my VAT invoice for accounting",Billing
+"My automatic renewal went through without a reminder email",Billing
+"I need a full refund because the service did not work as advertised",Billing
+"Why is there a pending charge after my order was cancelled",Billing
+"Can you split my invoice across two different company cards",Billing
+"My account was suspended even though I already paid the bill",Billing
+"The currency conversion rate on my receipt looks incorrect",Billing
+"I accidentally upgraded my plan and need the extra charge reversed",Billing
+"Do you offer student discounts on the pro subscription plan",Billing
+"My PayPal payment went through but my account still shows unpaid",Billing
+"I was billed for three seats when only two team members are active",Billing
+"Please clarify the late payment penalty added to my statement",Billing
+"How long does it take for a disputed charge to be refunded",Billing
+"My corporate card keeps getting declined on your checkout page",Billing
+"I received a payment confirmation email for an order I never placed",Billing
+"Can I pause my subscription billing for one month",Billing
+"The tax amount calculated on my invoice seems too high",Billing
+"I paid via wire transfer yesterday and need confirmation of receipt",Billing
+"The mobile app crashes every time I try to open the dashboard",Technical
+"I cannot log into my account because the password reset link expired",Technical
+"Getting a 500 internal server error when uploading my profile photo",Technical
+"Two factor authentication SMS codes are not arriving on my phone",Technical
+"The website freezes on a blank white screen after clicking submit",Technical
+"My API key returns a 401 unauthorized error in production",Technical
+"The export to PDF button does nothing when clicked in Chrome",Technical
+"Audio cuts out during video calls after the latest software update",Technical
+"I am locked out of my account after too many failed login attempts",Technical
+"Dark mode causes text on the settings page to become unreadable",Technical
+"Syncing between my laptop and mobile phone stopped working today",Technical
+"The search bar returns zero results even for exact product names",Technical
+"I keep getting logged out automatically every five minutes",Technical
+"Error message says database connection timed out while saving changes",Technical
+"Notifications are delayed by several hours on Android devices",Technical
+"Cannot verify my email address because the verification button is broken",Technical
+"The page layout overlaps on mobile screens when rotating sideways",Technical
+"File upload fails with an unknown network error above 5 megabytes",Technical
+"My browser console shows a CORS error when calling your webhook",Technical
+"The analytics chart fails to load and spins forever",Technical
+"Keyboard shortcuts stopped responding after the version 3 update",Technical
+"Single sign on with Google redirects back to the login screen",Technical
+"My saved drafts disappeared after refreshing the browser tab",Technical
+"The desktop client uses 99 percent CPU when running in the background",Technical
+"Images appear broken across the entire customer portal",Technical
+"Webhook deliveries are failing with SSL handshake errors",Technical
+"Cannot change my username because the save button stays disabled",Technical
+"The calendar widget displays dates one day behind my timezone",Technical
+"Push alerts keep firing twice for the same event",Technical
+"Screen reader accessibility labels are missing on the checkout form",Technical
+"My package was supposed to arrive yesterday but tracking has not updated",Delivery
+"The courier marked my parcel as delivered but nothing is at my door",Delivery
+"I entered the wrong shipping address and need to redirect my order",Delivery
+"Only two of the three boxes in my shipment arrived today",Delivery
+"How long does express international shipping take to arrive",Delivery
+"The tracking number you emailed does not work on the carrier site",Delivery
+"My order arrived damaged with a crushed box and broken item inside",Delivery
+"Can I schedule my delivery for Saturday morning instead of Friday",Delivery
+"Customs is holding my parcel and asking for commercial paperwork",Delivery
+"I received someone else's order in my package by mistake",Delivery
+"Why has my shipment been stuck at the sorting hub for four days",Delivery
+"Do you ship to rural PO Box addresses in my region",Delivery
+"The delivery driver did not call and left a missed pickup slip",Delivery
+"I paid for next day air shipping but standard ground was used",Delivery
+"Can I pick up my online order directly from your local warehouse",Delivery
+"My parcel was returned to sender because nobody was home",Delivery
+"Is signature required upon delivery for high value electronics",Delivery
+"The estimated delivery date keeps getting pushed back every morning",Delivery
+"Missing the user manual and power cable inside my delivered box",Delivery
+"Do you provide weekend courier dispatch for urgent orders",Delivery
+"My tracking page says label created for the past five days",Delivery
+"Can I combine two separate orders into a single shipment to save shipping",Delivery
+"The frozen items arrived warm because the ice packs melted in transit",Delivery
+"Where is the nearest drop off locker for returning my package",Delivery
+"My order status still says processing three days after purchase",Delivery
+"The courier delivered the parcel to my neighbor down the street",Delivery
+"How much does standard shipping cost for orders under fifty dollars",Delivery
+"I need to change my delivery instructions to leave at the back gate",Delivery
+"My shipment got lost in transit according to the carrier support line",Delivery
+"When will my backordered headphones ship out from your warehouse",Delivery
+"What are your customer support working hours on weekends",General
+"Where can I find your privacy policy and terms of service",General
+"Do you have a physical retail store location I can visit",General
+"How do I delete my account and remove my personal data",General
+"Are you currently hiring software engineers or remote support staff",General
+"Can you tell me more about your enterprise partnership program",General
+"I would like to leave positive feedback for Sarah who helped me today",General
+"Where can I read independent customer reviews of your service",General
+"Do you offer live phone support or only email and chat",General
+"How do I subscribe or unsubscribe from your weekly newsletter",General
+"What languages does your support team assist customers in",General
+"Can I request a product demo for a team of fifty people",General
+"Where do I submit a feature request for future product updates",General
+"Is your platform GDPR and SOC2 compliant for healthcare clients",General
+"How can press and media contacts reach your communications team",General
+"Do you provide onboarding training sessions for new organizations",General
+"Where can I find documentation and tutorials for getting started",General
+"I want to transfer ownership of our company account to a colleague",General
+"Are your products covered by a standard two year warranty",General
+"How do I report a security vulnerability through your bug bounty program",General
+"Can nonprofits or registered charities apply for special pricing",General
+"Do you have a referral program for inviting new customers",General
+"What is your official company registration number and headquarters address",General
+"How do I change my preferred communication language in my profile",General
+"Can I export all of my historical account data in one archive",General
+"Who is the data protection officer for European user inquiries",General
+"Do you integrate natively with Slack and Microsoft Teams",General
+"Where can I check your service uptime history and status page",General
+"Thank you for resolving my issue so quickly yesterday",General
+"Can I schedule a call with an account manager to discuss our renewal",General
